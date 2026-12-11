@@ -27,7 +27,7 @@
 								: '/pages/openwrt/home'
 							uni.reLaunch({ url: target })
 						}
-						// Otherwise: do nothing ¡ª let the hash router restore the current page.
+						// Otherwise: do nothing â€” let the hash router restore the current page.
 					}
 					// #endif
 					// #ifndef H5
@@ -51,33 +51,28 @@
 			}
 		},
 		onShow: function() {
-		
+
 		},
 		onPageNotFound: function() {
-	
+
 		},
 		onHide: function() {
-		
+
 		},
-		
+
 		methods: {
-
-    
 			initI18n() {
-
 				const savedLocale = uni.getStorageSync('locale')
 				if (savedLocale) {
-					
 					uni.setStorageSync('locale', savedLocale)
 				}
-			},
-
+			}
 		}
 	}
 
 	uni.addInterceptor('request', {
 		invoke(args) {
-			if (args.header['x-uniauth'] === 'true') {
+			if (args.header && args.header['x-uniauth'] === 'true') {
 				args.sslVerify = false
 			}
 			return args;
@@ -92,6 +87,14 @@
 .fw-nav, .fwx-nav, .fn-nav, .fm-nav, .nav-header,
 .af-nav, .mf-nav, .bl-nav, .ir-nav, .afe-nav, .mfe-nav {
 	padding-top: 20rpx !important;
+}
+/* #endif */
+
+/* #ifdef APP-PLUS */
+/* Use dynamic status bar height on native iOS/Android to support Dynamic Island and non-notched devices. */
+.fw-nav, .fwx-nav, .fn-nav, .fm-nav, .nav-header,
+.af-nav, .mf-nav, .bl-nav, .ir-nav, .afe-nav, .mfe-nav {
+	padding-top: calc(var(--status-bar-height) + 16rpx) !important;
 }
 /* #endif */
 </style>

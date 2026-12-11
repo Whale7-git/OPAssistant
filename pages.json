@@ -1,10 +1,9 @@
 {
 	"lazyCodeLoading": "requiredComponents",
-	"pages": [ 
+	"pages": [
 		{
 		    "path" : "pages/device_list",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%device_list.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationStyle": "custom"
@@ -12,8 +11,7 @@
 		},
 		{
 		    "path" : "pages/openwrt/home",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%home.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationStyle": "custom",
@@ -23,8 +21,7 @@
 		},
 		{
 		    "path" : "pages/openwrt/network",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%network.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationBarTextStyle": "black",
@@ -33,8 +30,7 @@
 		},
 		{
 		    "path" : "pages/openwrt/statistics",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%statistics.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationBarTextStyle": "black",
@@ -43,8 +39,7 @@
 		},
 		{
 		    "path" : "pages/openwrt/client",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%client.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationBarTextStyle": "black",
@@ -53,100 +48,86 @@
 		},
 		{
 		    "path" : "pages/openwrt/apps",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%apps.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationBarTextStyle": "black",
 		        "navigationBarBackgroundColor": "#F8F8F8"
 		    }
 		},
-
 		{
 		    "path" : "pages/openwrt/apps/reboot/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%reboot.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/factory_reset/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%factory_reset.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
-
 		{
 		    "path" : "pages/openwrt/apps/parental_control/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%parental_control.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/parental_control/basic_settings",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%parental_control.basic_settings%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/parental_control/app_filter_rules",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%parental_control.app_filter%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/parental_control/advanced_settings",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%parental_control.advanced_settings%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/parental_control/parental_control_about",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%parental_control_about.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/process/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%process.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/startup/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%startup.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/apps/route/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%route.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/openwrt/client_detail",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%client_detail.title%",
 		        "enablePullDownRefresh": false
 		    }
@@ -157,47 +138,47 @@
 		},
 		{
 		    "path" : "pages/fanchmwrt/monitor",
-		    "style" : { "navigationBarTitleText": "º‡øÿ", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "ÁõëÊéß", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/terminal",
-		    "style" : { "navigationBarTitleText": "÷’∂À", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "ÁªàÁ´Ø", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/network",
-		    "style" : { "navigationBarTitleText": "Õ¯¬Á", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "ÁΩëÁªú", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/more",
-		    "style" : { "navigationBarTitleText": "∏¸∂‡", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "Êõ¥Â§ö", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/app_filter",
-		    "style" : { "navigationBarTitleText": "”¶”√π˝¬À", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "Â∫îÁî®ËøáÊª§", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/app_filter_edit",
-		    "style" : { "navigationBarTitleText": "π˝¬ÀπÊ‘Ú", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "ËøáÊª§ËßÑÂàô", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/mac_filter",
-		    "style" : { "navigationBarTitleText": "MACπ˝¬À", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "MACËøáÊª§", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/mac_filter_edit",
-		    "style" : { "navigationBarTitleText": "±‡º≠πÊ‘Ú", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "ÁºñËæëËßÑÂàô", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/blacklist",
-		    "style" : { "navigationBarTitleText": "…œÕ¯∫⁄√˚µ•", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "‰∏äÁΩëÈªëÂêçÂçï", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/internet_records",
-		    "style" : { "navigationBarTitleText": "…œÕ¯º«¬º", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "‰∏äÁΩëËÆ∞ÂΩï", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/app_record",
-		    "style" : { "navigationBarTitleText": "”¶”√º«¬º", "enablePullDownRefresh": false, "navigationStyle": "custom" }
+		    "style" : { "navigationBarTitleText": "Â∫îÁî®ËÆ∞ÂΩï", "enablePullDownRefresh": false, "navigationStyle": "custom" }
 		},
 		{
 		    "path" : "pages/fanchmwrt/apps/network",
@@ -237,73 +218,68 @@
 		},
 		{
 		    "path" : "pages/help/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%help.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/about/index",
-		    "style" :                                                                                    
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%about.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/language/index",
-		    "style" :
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%language.title%",
 		        "enablePullDownRefresh": false
 		    }
 		},
 		{
 		    "path" : "pages/single/login",
-		    "style" :
-		    {
+		    "style" : {
 		        "navigationBarTitleText": "%single_login.title%",
 		        "enablePullDownRefresh": false,
 		        "navigationStyle": "custom"
 		    }
 		}
-
-    ],
-	"tabBar":{
-		"color":"#000000",
-		"selectedColor":"#007AFF",
-		"list":[
-				{
-					"iconPath":"static/home.png",
-					"selectedIconPath":"static/home-selected.png",
-					"text":"home",
-					"pagePath":"pages/openwrt/home"
-				},
-				{
-					"iconPath":"static/align-bottom.png",
-					"selectedIconPath":"static/align-bottom-selected.png",
-					"text":"statistics",
-					"pagePath":"pages/openwrt/statistics"
-				},
-				{
-					"iconPath":"static/user.png",
-					"selectedIconPath":"static/user-selected.png",
-					"text":"client",
-					"pagePath":"pages/openwrt/client"
-				},
-				{
-					"iconPath":"static/network.png",
-					"selectedIconPath":"static/network-selected.png",
-					"text":"network",
-					"pagePath":"pages/openwrt/network"
-				},
-				{
-					"iconPath":"static/system.png",
-					"selectedIconPath":"static/system-selected.png",
-					"text":"apps",
-					"pagePath":"pages/openwrt/apps"
-				}
+	],
+	"tabBar": {
+		"color": "#000000",
+		"selectedColor": "#007AFF",
+		"list": [
+			{
+				"iconPath": "static/home.png",
+				"selectedIconPath": "static/home-selected.png",
+				"text": "home",
+				"pagePath": "pages/openwrt/home"
+			},
+			{
+				"iconPath": "static/align-bottom.png",
+				"selectedIconPath": "static/align-bottom-selected.png",
+				"text": "statistics",
+				"pagePath": "pages/openwrt/statistics"
+			},
+			{
+				"iconPath": "static/user.png",
+				"selectedIconPath": "static/user-selected.png",
+				"text": "client",
+				"pagePath": "pages/openwrt/client"
+			},
+			{
+				"iconPath": "static/network.png",
+				"selectedIconPath": "static/network-selected.png",
+				"text": "network",
+				"pagePath": "pages/openwrt/network"
+			},
+			{
+				"iconPath": "static/system.png",
+				"selectedIconPath": "static/system-selected.png",
+				"text": "apps",
+				"pagePath": "pages/openwrt/apps"
+			}
 		]
 	},
 	"globalStyle": {
@@ -313,7 +289,7 @@
 		"backgroundColor": "#F8F8F8"
 	},
 	"uniIdRouter": {},
-	"condition" : {
+	"condition": {
 		"current": 0,
 		"list": [
 			{
