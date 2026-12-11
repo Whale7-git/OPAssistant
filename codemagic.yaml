@@ -14,6 +14,15 @@ workflows:
         XCODE_PROJECT: "ios/HBuilder-Hello/HBuilder-Hello.xcodeproj"
         XCODE_SCHEME: "HBuilder"
     scripts:
+      - name: Fetch lime-echart into uni_modules
+        script: |
+          if [ ! -d "uni_modules/lime-echart" ]; then
+            mkdir -p uni_modules/lime-echart
+            curl -fSL https://github.com/reorxxx/lime-echart/archive/refs/heads/master.tar.gz -o lime-echart.tar.gz
+            tar -xzf lime-echart.tar.gz --strip-components=1 -C uni_modules/lime-echart
+            rm -f lime-echart.tar.gz
+          fi
+
       - name: Install dependencies & build uni-app iOS resources
         script: |
           npm install --legacy-peer-deps
