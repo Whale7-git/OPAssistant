@@ -1,51 +1,50 @@
 workflows:
-  ios-opassistant-unsigned:
-    name: OPAssistant iOS Full CI (Unsigned IPA)
+  ios-opassistant-sidestore:
+    name: OPAssistant iOS Unsigned IPA (Capacitor / SideStore)
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       node: 18.20.4
       xcode: latest
-      vars:
-        # 替换为你在 DCloud 开发者中心申请的真实 AppID（需与 manifest.json / control.xml / Info.plist 一致）
-        UNI_APPID: "__UNI__000000"
-        # 替换为你存放 DCloud iOS 离线 SDK Libs 压缩包的直链（例如 GitHub Release 附件）
-        DCLOUD_SDK_URL: "https://github.com/Whale7-git/OPAssistant/releases/download/sdk/Libs.zip"
-        XCODE_PROJECT: "ios/HBuilder-Hello/HBuilder-Hello.xcodeproj"
-        XCODE_SCHEME: "HBuilder"
     scripts:
-      - name: Fetch lime-echart into uni_modules
+      - name: Install dependencies & fetch lime-echart
         script: |
-          if [ ! -d "uni_modules/lime-echart" ]; then
-            mkdir -p uni_modules/lime-echart
-            curl -fSL https://github.com/reorxxx/lime-echart/archive/refs/heads/master.tar.gz -o lime-echart.tar.gz
-            tar -xzf lime-echart.tar.gz --strip-components=1 -C uni_modules/lime-echart
-            rm -f lime-echart.tar.gz
+          npm install --legacy-peer-deps --no-audit --no-fund
+          mkdir -p uni_modules/lime-echart/static
+          curl -fSL https://github.com/reorxxx/lime-echart/archive/refs/heads/master.tar.gz -o lime-echart.tar.gz
+          tar -xzf lime-echart.tar.gz --strip-components=1 -C uni_modules/lime-echart
+          rm -f lime-echart.tar.gz
+          cp -f node_modules/echarts/dist/echarts.min.js uni_modules/lime-echart/static/echarts.min.js
+
+      - name: Build uni-app H5 production bundle
+        script: |
+          UNI_INPUT_DIR="$(pwd)" npm run build:h5
+
+      - name: Generate Capacitor iOS project & sync web assets
+        script: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Configure iOS Info.plist (Local Network & ATS) and App Icon
+        script: |
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName OPAssistant" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string OPAssistant" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.1.0" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Delete :NSLocalNetworkUsageDescription" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string 用于连接和管理局域网内的 OpenWrt 路由器设备" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Delete :NSAppTransportSecurity" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" "$PLIST"
+          if [ -f "static/logo.png" ]; then
+            sips -z 1024 1024 static/logo.png --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png || true
           fi
 
-      - name: Install dependencies & build uni-app iOS resources
-        script: |
-          npm install --legacy-peer-deps
-          npm run build:app-plus
-
-      - name: Sync built www resources into iOS shell project
-        script: |
-          TARGET_DIR="ios/HBuilder-Hello/Pandora/apps/${UNI_APPID}/www"
-          rm -rf "$TARGET_DIR"
-          mkdir -p "$TARGET_DIR"
-          cp -R dist/build/app-plus/* "$TARGET_DIR/"
-
-      - name: Download DCloud iOS SDK Libs
-        script: |
-          mkdir -p ios/SDK
-          curl -fSL "$DCLOUD_SDK_URL" -o Libs.zip
-          unzip -q -o Libs.zip -d ios/SDK/
-
-      - name: Build unsigned .app
+      - name: Build unsigned iOS .app
         script: |
           xcodebuild \
-            -project "$XCODE_PROJECT" \
-            -scheme "$XCODE_SCHEME" \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -54,13 +53,13 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Package Payload into unsigned .ipa
+      - name: Package Payload into unsigned .ipa for SideStore
         script: |
           mkdir -p build/ipa/Payload
-          cp -r build/Build/Products/Release-iphoneos/*.app build/ipa/Payload/
+          cp -r build/Build/Products/Release-iphoneos/App.app build/ipa/Payload/OPAssistant.app
           cd build/ipa
-          zip -qry OPAssistant-unsigned.ipa Payload
+          zip -qry OPAssistant-sidestore.ipa Payload
 
     artifacts:
-      - build/ipa/OPAssistant-unsigned.ipa
+      - build/ipa/OPAssistant-sidestore.ipa
       - /tmp/xcodebuild_logs/*.log

@@ -1,0 +1,13 @@
+{
+  "appId": "com.whale7.opassistant",
+  "appName": "OPAssistant",
+  "webDir": "dist/build/h5",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

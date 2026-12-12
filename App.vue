@@ -82,11 +82,13 @@
 
 <style>
 /* #ifdef H5 */
-/* In H5 the browser handles its own status bar, so the 88rpx top padding
-   used in native to absorb the status bar becomes unwanted blank space. */
+/* Map --status-bar-height to iOS safe-area-inset-top for Capacitor WKWebView (0px on desktop browsers). */
+:root {
+	--status-bar-height: env(safe-area-inset-top);
+}
 .fw-nav, .fwx-nav, .fn-nav, .fm-nav, .nav-header,
 .af-nav, .mf-nav, .bl-nav, .ir-nav, .afe-nav, .mfe-nav {
-	padding-top: 20rpx !important;
+	padding-top: calc(env(safe-area-inset-top) + 16rpx) !important;
 }
 /* #endif */
 
